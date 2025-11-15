@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyMood Journal - Track Your Emotions</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="login-page" class="page active">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="logo">🌈</div>
+                <h1>MyMood Journal</h1>
+                <p class="subtitle">Track your emotions, understand yourself</p>
+                
+                <form id="login-form" class="auth-form">
+                    <div class="form-group">
+                        <label class="form-label" for="login-email">Email</label>
+                        <input type="email" id="login-email" class="form-control" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="login-password">Password</label>
+                        <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Login</button>
+                </form>
+                
+                <p class="auth-switch">Don't have an account? <a href="#" id="show-signup">Sign Up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sign Up Page -->
+    <div id="signup-page" class="page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="logo">🌈</div>
+                <h1>Create Account</h1>
+                <p class="subtitle">Start your mood tracking journey</p>
+                
+                <form id="signup-form" class="auth-form">
+                    <div class="form-group">
+                        <label class="form-label" for="signup-name">Name</label>
+                        <input type="text" id="signup-name" class="form-control" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="signup-email">Email</label>
+                        <input type="email" id="signup-email" class="form-control" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="signup-password">Password</label>
+                        <input type="password" id="signup-password" class="form-control" placeholder="Choose a password" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="signup-confirm">Confirm Password</label>
+                        <input type="password" id="signup-confirm" class="form-control" placeholder="Confirm password" required>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Create Account</button>
+                </form>
+                
+                <p class="auth-switch">Already have an account? <a href="#" id="show-login">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- App Container (shows after login) -->
+    <div id="app-container" class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <span class="logo-small">🌈</span>
+                    <span class="app-name">MyMood</span>
+                </div>
+                <div class="user-profile" id="user-profile">
+                    <span id="user-name-header">User</span>
+                    <div class="profile-icon">👤</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Home Dashboard -->
+            <div id="home-page" class="content-page active">
+                <div class="dashboard-header">
+                    <h2 id="greeting">Good morning!</h2>
+                    <p class="current-date" id="current-date"></p>
+                </div>
+
+                <button class="fab" id="new-entry-fab" title="New Entry">
+                    <span class="fab-icon">+</span>
+                </button>
+
+                <div class="quick-mood-selector">
+                    <h3>How are you feeling?</h3>
+                    <div class="mood-grid-quick" id="quick-mood-grid"></div>
+                </div>
+
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="streak-count">0</div>
+                        <div class="stat-label">Day Streak 🔥</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="month-entries">0</div>
+                        <div class="stat-label">Entries This Month</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="avg-mood">--</div>
+                        <div class="stat-label">Average Mood</div>
+                    </div>
+                </div>
+
+                <div class="recent-entries-section">
+                    <h3>Recent Entries</h3>
+                    <div id="recent-entries-list"></div>
+                </div>
+
+                <div class="weekly-summary">
+                    <h3>This Week</h3>
+                    <canvas id="weekly-chart" width="400" height="200"></canvas>
+                </div>
+            </div>
+
+            <!-- New Entry Page -->
+            <div id="new-entry-page" class="content-page">
+                <div class="page-header">
+                    <button class="btn btn--secondary" id="cancel-entry">Cancel</button>
+                    <h2>New Entry</h2>
+                    <button class="btn btn--primary" id="save-entry">Save</button>
+                </div>
+
+                <div class="entry-form">
+                    <div class="form-group">
+                        <label class="form-label">Date</label>
+                        <input type="date" id="entry-date" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">How are you feeling?</label>
+                        <div class="mood-grid" id="mood-selector"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">What's on your mind?</label>
+                        <textarea id="entry-text" class="form-control" rows="8" placeholder="Write your thoughts and feelings..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Activities &amp; Tags</label>
+                        <div class="tags-container" id="tags-container"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calendar View -->
+            <div id="calendar-page" class="content-page">
+                <div class="page-header">
+                    <h2>Calendar</h2>
+                </div>
+
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <button class="btn btn--secondary" id="prev-month">←</button>
+                        <h3 id="calendar-month-year"></h3>
+                        <button class="btn btn--secondary" id="next-month">→</button>
+                    </div>
+                    <div class="calendar-grid" id="calendar-grid"></div>
+                </div>
+            </div>
+
+            <!-- Analytics Page -->
+            <div id="analytics-page" class="content-page">
+                <div class="page-header">
+                    <h2>Analytics</h2>
+                    <select id="time-range" class="form-control" style="width: auto;">
+                        <option value="week">This Week</option>
+                        <option value="month" selected>This Month</option>
+                        <option value="3months">Last 3 Months</option>
+                    </select>
+                </div>
+
+                <div class="analytics-section">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Mood Trend</h3>
+                            <canvas id="mood-trend-chart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Mood Distribution</h3>
+                            <canvas id="mood-distribution-chart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Top Activities</h3>
+                            <div id="top-tags"></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Mood Statistics</h3>
+                            <div id="mood-stats"></div>
+                        </div>
+                    </div>
+
+                    <div class="card insights-card">
+                        <div class="card__body">
+                            <h3>Key Insights 💡</h3>
+                            <div id="insights-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div id="settings-page" class="content-page">
+                <div class="page-header">
+                    <h2>Settings</h2>
+                </div>
+
+                <div class="settings-section">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Profile</h3>
+                            <div class="profile-info">
+                                <p><strong>Name:</strong> <span id="profile-name"></span></p>
+                                <p><strong>Email:</strong> <span id="profile-email"></span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Theme</h3>
+                            <div class="setting-item">
+                                <label class="form-label">Dark Mode</label>
+                                <label class="toggle">
+                                    <input type="checkbox" id="dark-mode-toggle">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Data</h3>
+                            <button class="btn btn--secondary btn--full-width" id="export-data">Export Data as JSON</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>About</h3>
+                            <p>MyMood Journal v1.0.0</p>
+                            <p class="text-secondary">Track your emotions and understand yourself better</p>
+                        </div>
+                    </div>
+
+                    <button class="btn btn--primary btn--full-width" id="logout-btn">Logout</button>
+                </div>
+            </div>
+
+            <!-- Entry Detail Page -->
+            <div id="entry-detail-page" class="content-page">
+                <div class="page-header">
+                    <button class="btn btn--secondary" id="back-from-detail">← Back</button>
+                    <h2>Entry Details</h2>
+                    <div>
+                        <button class="btn btn--secondary" id="edit-entry-btn">Edit</button>
+                        <button class="btn btn--outline" id="delete-entry-btn" style="color: var(--color-error); border-color: var(--color-error);">Delete</button>
+                    </div>
+                </div>
+
+                <div class="entry-detail-content">
+                    <div class="entry-detail-mood">
+                        <div class="mood-emoji-large" id="detail-mood-emoji"></div>
+                        <div class="mood-label" id="detail-mood-label"></div>
+                    </div>
+                    <div class="entry-detail-date" id="detail-date"></div>
+                    <div class="entry-detail-text" id="detail-text"></div>
+                    <div class="entry-detail-tags" id="detail-tags"></div>
+                    <div class="entry-sentiment" id="detail-sentiment"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-page="home">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Home</span>
+            </button>
+            <button class="nav-item" data-page="calendar">
+                <span class="nav-icon">📅</span>
+                <span class="nav-label">Calendar</span>
+            </button>
+            <button class="nav-item" data-page="analytics">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">Analytics</span>
+            </button>
+            <button class="nav-item" data-page="settings">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-label">Settings</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
